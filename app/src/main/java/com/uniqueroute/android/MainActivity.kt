@@ -107,7 +107,7 @@ private fun UniqueRouteRoot(app: UniqueRouteApp) {
     val vpnPermissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.StartActivityForResult()
     ) { result ->
-        if (result.resultCode == ComponentActivity.RESULT_OK) {
+        if (result.resultCode == android.app.Activity.RESULT_OK) {
             UniqueRouteVpnService.start(context)
         } else {
             app.logger.warn("VPN", "User denied Android VPN permission dialog")
